@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Layer-mod behavior (replica of QMK LM(layer, mod)). While held, activates
+  the given layer and holds the given modifier(s).
+
+  Example: &lm 5 MOD_LGUI
+
+compatible: "zmk,behavior-layer-mod"
+
+properties:
+  "#binding-cells":
+    type: int
+    required: true
+    const: 2
+
+binding-cells:
+  - layer
+  - mods
