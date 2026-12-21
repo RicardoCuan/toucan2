@@ -75,7 +75,7 @@
             bindings = <
                 &kp ESC           &kp PG_UP       &kp HOME        &kp UP          &kp END         &kp KP_NUM      &kp KP_NUM      &kp KP_N7       &kp KP_N8       &kp KP_N9       &kp LS(RBKT)    &kp BSPC
                 &kp INS           &kp PG_DN       &kp LEFT        &kp DOWN        &kp RIGHT       &kp K_APP       &kp DOT         &mt LSHFT KP_N4 &mt LCTRL KP_N5 &mt LALT KP_N6  &mt LGUI KP_PLUS &kp LS(N7)
-                &mt LSHFT CAPS    &kp LC(Z)       &kp LC(Y)       &kp LC(X)       &kp LC(C)       &kp LC(V)       &kp KP_N0       &kp KP_N1       &kp KP_N2       &kp KP_N3       &kp FSLH        &mt LSHFT RET
+                &studio_unlock    &kp LC(Z)       &kp LC(Y)       &kp LC(X)       &kp LC(C)       &kp LC(V)       &kp KP_N0       &kp KP_N1       &kp KP_N2       &kp KP_N3       &kp FSLH        &mt LSHFT RET
                                                                   &to 0           &kp LALT        &kp SPACE       &kp DOT         &kp KP_N0       &trans
             >;
         };

@@ -29,9 +29,10 @@ static int on_layer_mod_pressed(struct zmk_behavior_binding *binding,
     const zmk_keymap_layer_id_t layer = binding->param1;
     const zmk_mod_flags_t mods = binding->param2;
 
-    LOG_DBG("position %d layer %d mods 0x%02X", event.position, layer, mods);
+    LOG_WRN("LM DIAG %s pos=%d layer=%d mods=0x%02X", "PRESS", event.position, layer, mods);
 
     int ret = zmk_keymap_layer_activate(layer);
+    LOG_WRN("LM DIAG activate ret=%d", ret);
     if (ret < 0) {
         return ret;
     }
@@ -40,6 +41,7 @@ static int on_layer_mod_pressed(struct zmk_behavior_binding *binding,
     // send a report, so push one here or the host never sees the modifier when
     // this key is tapped alone (e.g. Start menu on tap).
     ret = zmk_hid_register_mods(mods);
+    LOG_WRN("LM DIAG register_mods ret=%d", ret);
     if (ret < 0) {
         zmk_keymap_layer_deactivate(layer);
         return ret;
@@ -53,7 +55,7 @@ static int on_layer_mod_released(struct zmk_behavior_binding *binding,
     const zmk_keymap_layer_id_t layer = binding->param1;
     const zmk_mod_flags_t mods = binding->param2;
 
-    LOG_DBG("position %d layer %d mods 0x%02X", event.position, layer, mods);
+    LOG_WRN("LM DIAG %s pos=%d layer=%d mods=0x%02X", "RELEASE", event.position, layer, mods);
 
     int ret = zmk_hid_unregister_mods(mods);
     int ret_layer = zmk_keymap_layer_deactivate(layer);
