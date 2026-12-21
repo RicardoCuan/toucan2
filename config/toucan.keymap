@@ -17,7 +17,6 @@
 #define GAM2   9
 #define LAYO   10
 #define EXT    11
-#define MOU2   12
 
 // LM(layer, mods): QMK-style layer-mod. Activates `layer` and holds `mods` while held.
 #define LM(layer, mods) &lm layer mods
@@ -55,9 +54,9 @@
             display-name = "SYM";
             bindings = <
                 &kp ESC           &kp RA(RBKT)    &kp RA(Q)       &kp LS(N3)      &kp LS(N4)      &kp LS(N5)      &kp LS(RBKT)    &kp RA(SQT)     &kp LS(SQT)     &kp LS(NON_US_HASH) &kp LS(N6)  &kp DEL
-                &kp RA(NON_US_HASH) &kp LS(GRAVE) &kp EQUAL       &kp LS(N1)      &kp LS(MINUS)   &kp EQUAL       &kp LS(N0)      &kp FSLH        &kp LS(N8)      &kp LS(N8)      &kp LS(N7)      &kp GRAVE
+                &kp RA(NON_US_HASH) &kp LS(GRAVE) &kp LS(EQUAL)   &kp LS(N1)      &kp LS(MINUS)   &kp EQUAL       &kp LS(N0)      &kp FSLH        &kp LS(N8)      &kp LS(N9)      &kp LS(N7)      &kp GRAVE
                 &mt LSHFT CAPS    &kp LC(Z)       &kp LC(Y)       &kp LC(X)       &kp LC(C)       &kp LC(V)       &kp RBKT        &kp LS(FSLH)    &kp SQT         &kp NON_US_HASH &kp RA(MINUS)   &kp RA(GRAVE)
-                                                                  &mo 6           &trans          &kp SPACE       &trans          &tog 4          &mo 4
+                                                                  &none           &trans          &kp SPACE       &trans          &tog 4          &none
             >;
         };
 
@@ -66,7 +65,7 @@
             bindings = <
                 &kp ESC           &kp F1          &kp F2          &kp F3          &kp F4          &none           &kp PSCRN       &kp HOME        &kp UP          &kp END         &kp PG_UP       &kp DEL
                 &kp LS(N2)        &mt LGUI F5     &mt LALT F6     &mt LCTRL F7    &mt LSHFT F8    &none           &kp K_APP       &kp LEFT        &kp DOWN        &kp RIGHT       &kp PG_DN       &kp INS
-                &mt LSHFT CAPS    &kp F9          &kp F10         &kp F11         &kp F12         &none           &kp EQUAL       &kp LS(MINUS)   &kp LS(N1)      &kp EQUAL       &none           &none
+                &mt LSHFT CAPS    &kp F9          &kp F10         &kp F11         &kp F12         &none           &kp EQUAL       &kp LS(MINUS)   &kp LS(N1)      &kp LS(EQUAL)       &none           &none
                                                                   &none           &mo 6           &kp SPACE       &tog 4          &trans          &none
             >;
         };
@@ -96,7 +95,7 @@
             bindings = <
                 &kp LA(TAB)       &none           &kp LG(N9)      &kp LG(N8)      &kp LG(N7)      &none           &kp PSCRN       &kp HOME        &kp UP          &kp END         &kp PG_UP       &kp DEL
                 &none             &kp LGUI        &kp LG(N6)      &kp LG(N5)      &kp LG(N4)      &none           &kp K_APP       &kp LEFT        &kp DOWN        &kp RIGHT       &kp PG_DN       &kp INS
-                &mt LSHFT CAPS    &none           &kp LG(N3)      &kp LG(N2)      &kp LG(N1)      &none           &kp EQUAL       &kp LS(MINUS)   &kp LS(N1)      &kp EQUAL       &none           &none
+                &mt LSHFT CAPS    &none           &kp LG(N3)      &kp LG(N2)      &kp LG(N1)      &none           &kp EQUAL       &kp LS(MINUS)   &kp LS(N1)      &kp LS(EQUAL)   &none           &none
                                                                   &trans          &kp LALT        &kp SPACE       &kp LCTRL       &kp LSHFT       &none
             >;
         };
@@ -158,16 +157,6 @@
                 &kp SEMI          &kp SQT         &kp COMMA       &kp DOT         &kp FSLH        &kp KP_EQUAL    &none           &none           &none           &none           &none           &none
                 &kp KP_COMMA      &kp RET         &kp LEFT        &kp DOWN        &kp UP          &kp RIGHT       &none           &none           &none           &none           &none           &none
                                                                   &to 0           &none           &kp SPACE       &none           &none           &none
-            >;
-        };
-
-        mouse2 {
-            display-name = "MOU2";
-            bindings = <
-                &trans            &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans
-                &trans            &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans
-                &trans            &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans          &trans
-                                                                  &mkp MCLK       &mkp LCLK       &mkp RCLK       &mkp LCLK       &mkp RCLK       &mkp MCLK
             >;
         };
     };

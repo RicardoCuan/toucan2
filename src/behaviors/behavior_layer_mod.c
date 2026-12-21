@@ -16,6 +16,7 @@
 #include <zephyr/logging/log.h>
 
 #include <zmk/behavior.h>
+#include <zmk/endpoints.h>
 #include <zmk/hid.h>
 #include <zmk/keymap.h>
 
@@ -35,14 +36,16 @@ static int on_layer_mod_pressed(struct zmk_behavior_binding *binding,
         return ret;
     }
 
-    // zmk_hid_register_mods() sends the HID report when the state changes.
+    // zmk_hid_register_mods() only updates the local modifier state. It does not
+    // send a report, so push one here or the host never sees the modifier when
+    // this key is tapped alone (e.g. Start menu on tap).
     ret = zmk_hid_register_mods(mods);
     if (ret < 0) {
         zmk_keymap_layer_deactivate(layer);
         return ret;
     }
 
-    return 0;
+    return zmk_endpoints_send_report(HID_USAGE_KEY);
 }
 
 static int on_layer_mod_released(struct zmk_behavior_binding *binding,
@@ -55,7 +58,13 @@ static int on_layer_mod_released(struct zmk_behavior_binding *binding,
     int ret = zmk_hid_unregister_mods(mods);
     int ret_layer = zmk_keymap_layer_deactivate(layer);
 
-    return ret < 0 ? ret : ret_layer;
+    // Send the release report, same reason as in the pressed handler.
+    int ret_report = zmk_endpoints_send_report(HID_USAGE_KEY);
+
+    if (ret < 0) {
+        return ret;
+    }
+    return ret_layer < 0 ? ret_layer : ret_report;
 }
 
 static const struct behavior_driver_api behavior_layer_mod_driver_api = {
