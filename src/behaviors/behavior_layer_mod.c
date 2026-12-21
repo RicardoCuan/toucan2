@@ -26,13 +26,14 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 static int on_layer_mod_pressed(struct zmk_behavior_binding *binding,
                                 struct zmk_behavior_binding_event event) {
+    // TEMP DIAG: type "x" on press so we can see whether this behavior runs.
+    zmk_hid_keyboard_press(0x1B);
+    zmk_endpoints_send_report(HID_USAGE_KEY);
     const zmk_keymap_layer_id_t layer = binding->param1;
     const zmk_mod_flags_t mods = binding->param2;
 
-    LOG_WRN("LM DIAG %s pos=%d layer=%d mods=0x%02X", "PRESS", event.position, layer, mods);
 
     int ret = zmk_keymap_layer_activate(layer);
-    LOG_WRN("LM DIAG activate ret=%d", ret);
     if (ret < 0) {
         return ret;
     }
@@ -41,7 +42,6 @@ static int on_layer_mod_pressed(struct zmk_behavior_binding *binding,
     // send a report, so push one here or the host never sees the modifier when
     // this key is tapped alone (e.g. Start menu on tap).
     ret = zmk_hid_register_mods(mods);
-    LOG_WRN("LM DIAG register_mods ret=%d", ret);
     if (ret < 0) {
         zmk_keymap_layer_deactivate(layer);
         return ret;
@@ -52,10 +52,12 @@ static int on_layer_mod_pressed(struct zmk_behavior_binding *binding,
 
 static int on_layer_mod_released(struct zmk_behavior_binding *binding,
                                  struct zmk_behavior_binding_event event) {
+    // TEMP DIAG: release the "x".
+    zmk_hid_keyboard_release(0x1B);
+    zmk_endpoints_send_report(HID_USAGE_KEY);
     const zmk_keymap_layer_id_t layer = binding->param1;
     const zmk_mod_flags_t mods = binding->param2;
 
-    LOG_WRN("LM DIAG %s pos=%d layer=%d mods=0x%02X", "RELEASE", event.position, layer, mods);
 
     int ret = zmk_hid_unregister_mods(mods);
     int ret_layer = zmk_keymap_layer_deactivate(layer);
