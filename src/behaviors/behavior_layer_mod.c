@@ -12,28 +12,40 @@
 #define DT_DRV_COMPAT zmk_behavior_layer_mod
 
 #include <zephyr/device.h>
-#include <drivers/behavior.h>
 #include <zephyr/logging/log.h>
 
 #include <zmk/behavior.h>
-#include <zmk/endpoints.h>
-#include <zmk/hid.h>
+#include <zmk/events/keycode_state_changed.h>
 #include <zmk/keymap.h>
+#include <dt-bindings/zmk/hid_usage_pages.h>
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 #if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
 
-// TEMP DIAG: tap a HID key so the host shows a marker character.
-//   x (0x1B) = handler reached
-//   q (0x14) = zmk_keymap_layer_activate() returned an error
-//   l (0x0F) = layer is active after activation
-//   w (0x1A) = zmk_hid_register_mods() returned an error
-static void diag_tap(uint8_t key) {
-    zmk_hid_keyboard_press(key);
-    zmk_endpoints_send_report(HID_USAGE_KEY);
-    zmk_hid_keyboard_release(key);
-    zmk_endpoints_send_report(HID_USAGE_KEY);
+// Modifier bit i (MOD_LCTL=0x01 ... MOD_RGUI=0x80) maps to HID keyboard usage 0xE0 + i.
+// Raising the same keycode event that &kp uses makes the modifier behave exactly like
+// a normal LGUI key press, including the report the host receives (Start menu on tap).
+static int raise_mods(zmk_mod_flags_t mods, bool pressed, int64_t timestamp) {
+    int ret = 0;
+    for (uint8_t i = 0; i < 8; i++) {
+        if (!(mods & (1 << i))) {
+            continue;
+        }
+        struct zmk_keycode_state_changed ev = {
+            .usage_page = HID_USAGE_KEY,
+            .keycode = 0xE0 + i,
+            .implicit_modifiers = 0,
+            .explicit_modifiers = 0,
+            .state = pressed,
+            .timestamp = timestamp,
+        };
+        int r = raise_zmk_keycode_state_changed(ev);
+        if (r < 0) {
+            ret = r;
+        }
+    }
+    return ret;
 }
 
 static int on_layer_mod_pressed(struct zmk_behavior_binding *binding,
@@ -41,45 +53,29 @@ static int on_layer_mod_pressed(struct zmk_behavior_binding *binding,
     const zmk_keymap_layer_id_t layer = binding->param1;
     const zmk_mod_flags_t mods = binding->param2;
 
-    diag_tap(0x1B);
-
     int ret = zmk_keymap_layer_activate(layer);
     if (ret < 0) {
-        diag_tap(0x14);
-    } else if (zmk_keymap_layer_active(layer)) {
-        diag_tap(0x0F);
+        return ret;
     }
 
-    // zmk_hid_register_mods() only updates the local modifier state. It does not
-    // send a report, so push one here or the host never sees the modifier when
-    // this key is tapped alone (e.g. Start menu on tap).
-    int reg = zmk_hid_register_mods(mods);
-    if (reg < 0) {
-        diag_tap(0x1A);
+    ret = raise_mods(mods, true, event.timestamp);
+    if (ret < 0) {
+        zmk_keymap_layer_deactivate(layer);
+        return ret;
     }
 
-    return zmk_endpoints_send_report(HID_USAGE_KEY);
+    return 0;
 }
 
 static int on_layer_mod_released(struct zmk_behavior_binding *binding,
                                  struct zmk_behavior_binding_event event) {
-    // TEMP DIAG: release the "x".
-    zmk_hid_keyboard_release(0x1B);
-    zmk_endpoints_send_report(HID_USAGE_KEY);
     const zmk_keymap_layer_id_t layer = binding->param1;
     const zmk_mod_flags_t mods = binding->param2;
 
-
-    int ret = zmk_hid_unregister_mods(mods);
+    int ret = raise_mods(mods, false, event.timestamp);
     int ret_layer = zmk_keymap_layer_deactivate(layer);
 
-    // Send the release report, same reason as in the pressed handler.
-    int ret_report = zmk_endpoints_send_report(HID_USAGE_KEY);
-
-    if (ret < 0) {
-        return ret;
-    }
-    return ret_layer < 0 ? ret_layer : ret_report;
+    return ret < 0 ? ret : ret_layer;
 }
 
 static const struct behavior_driver_api behavior_layer_mod_driver_api = {
