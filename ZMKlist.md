@@ -130,7 +130,7 @@ Símbolos de Shift+número: `EXCL` (!), `AT` (@), `HASH` (#), `DLLR` ($), `PRCNT
 | `&sk <CODIGO>` | `&sk LSHFT` | Sticky key: el modificador queda pulsado para la siguiente tecla |
 | `&lt <capa> <CODIGO>` | `&lt 1 SPACE` | Layer-tap: mantener = capa, tocar = tecla |
 | `&mt <MOD> <CODIGO>` | `&mt_ctrl LCTRL A` | Mod-tap (en este keymap: `&mt_ctrl`): mantener = modificador, tocar = tecla |
-| `LM(<capa>, <MOD>)` | `LM(5,MOD_LGUI)` | Activa una capa y mantiene un modificador (macro propia de este keymap) |
+| `LM(<capa>, <tecla mod>)` | `LM(5,LGUI)` | Activa una capa y mantiene un modificador mientras se presiona (macro propia de este keymap) |
 | `&caps_word` | `&caps_word` | Mayúsculas solo para la palabra actual |
 | `&key_repeat` | `&key_repeat` | Repite la última tecla |
 | `&bt BT_CLR` | `&bt BT_CLR` | Borra los emparejamientos Bluetooth |
