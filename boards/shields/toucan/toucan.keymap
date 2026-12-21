@@ -77,7 +77,7 @@
                 &kp ESC           &kp PG_UP       &kp HOME        &kp UP          &kp END         &kp KP_NUM      &kp KP_NUM      &kp KP_N7       &kp KP_N8       &kp KP_N9       &kp LS(RBKT)    &kp BSPC
                 &kp INS           &kp PG_DN       &kp LEFT        &kp DOWN        &kp RIGHT       &kp K_APP       &kp DOT         &mt LSHFT KP_N4 &mt LCTRL KP_N5 &mt LALT KP_N6  &mt LGUI KP_PLUS &kp LS(N7)
                 &mt LSHFT CAPS    &kp LC(Z)       &kp LC(Y)       &kp LC(X)       &kp LC(C)       &kp LC(V)       &kp KP_N0       &kp KP_N1       &kp KP_N2       &kp KP_N3       &kp FSLH        &mt LSHFT RET
-                                                                  &kp LGUI        &kp LALT        &kp SPACE       &kp DOT         &kp KP_N0       &trans
+                                                                  &to 0           &kp LALT        &kp SPACE       &kp DOT         &kp KP_N0       &trans
             >;
         };
 
@@ -104,9 +104,9 @@
         adj {
             display-name = "ADJ";
             bindings = <
-                &bt BT_CLR        &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4          &kp C_BRI_UP    &kp C_RW        &kp C_PP        &kp C_FF        &kp C_VOL_UP    &none
-                &bt BT_CLR_ALL    &none           &none           &none           &none           &none                 &kp C_BRI_DN    &mt LSHFT C_PREV &mt LCTRL C_STOP &mt LALT C_FF  &mt LGUI C_VOL_DN &none
-                &out OUT_TOG      &none           &none           &none           &none           &studio_unlock        &none           &none           &none           &kp C_MUTE      &none           &kp C_MUTE
+                &bt BT_CLR        &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4          &kp C_BRI_UP    &kp C_RW         &kp C_PP        &kp C_FF        &kp C_VOL_UP    &none
+                &bt BT_CLR_ALL    &none           &none           &none           &none           &none                 &kp C_BRI_DN    &kb C_PREV       &kp C_STOP      &kp C_FF        &mt C_VOL_DN    &none
+                &out OUT_TOG      &none           &none           &none           &none           &studio_unlock        &none           &none            &none           &kp C_MUTE      &none           &kp C_MUTE
                                                                   &none           &trans          &none                 &kp RET         &none           &trans
             >;
         };
@@ -116,8 +116,8 @@
             bindings = <
                 &none             &kp Q           &kp W           &kp E           &kp R           &kp T           &kp Y           &kp U           &kp I           &kp O           &kp P           &kp LBKT
                 &none             &kp A           &kp S           &kp D           &kp F           &kp G           &kp H           &kp J           &kp K           &kp L           &kp SEMI        &kp SQT
-                &none             &none           &none           &none           &none           &none           &none           &kp BSPC        &none           &none           &none           &none
-                                                                  &kp LS(N3)      &kp C           &kp V           &to 0           &none           &kp M
+                &none             &none           &none           &none           &none           &none           &none           &kp BSPC        &none           &none           &none           &to 0 
+                                                                  &kp LS(N3)      &kp C           &kp V           &kp N           &kp M           &kp LS(N3)
             >;
         };
 
@@ -137,17 +137,17 @@
                 &none             &kp N1          &kp N2          &kp N3          &kp N4          &kp N5          &none           &none           &none           &none           &none           &none
                 &none             &kp N6          &kp N7          &kp N8          &kp N9          &kp N0          &none           &none           &none           &none           &none           &none
                 &kp F1            &kp F2          &kp F3          &kp F10         &kp F11         &kp F12         &none           &none           &none           &none           &none           &none
-                                                                  &none           &none           &none           &none           &none           &none
+                                                                  &none           &none           &none           &none           &none           &to 0 
             >;
         };
 
         layout {
-            display-name = "LAYOUT";
+            display-name = "LAY";
             bindings = <
                 &kp ESC           &none           &none           &none           &tog 7          &tog 3          &none           &none           &none           &none           &none           &kp DEL
                 &none             &kp LGUI        &kp LALT        &kp LCTRL       &kp LSHFT       &to 8           &none           &kp RSHFT       &kp RCTRL       &kp RALT        &kp RGUI        &none
                 &mt LSHFT CAPS    &kp LC(Z)       &kp LC(Y)       &kp LC(X)       &kp LC(C)       &kp LC(V)       &none           &none           &none           &none           &none           &none
-                                                                  &none           &trans          &none           &kp RET         &none           &none
+                                                                  &none           &trans          &none           &kp RET         &mo 6           &none
             >;
         };
 
