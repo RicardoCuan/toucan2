@@ -45,7 +45,7 @@
         mt: mod_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <400>;
+            tapping-term-ms = <300>;
             flavor = "balanced";
             bindings = <&kp>, <&kp>;
         };
