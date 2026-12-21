@@ -141,7 +141,7 @@
         };
 
         layout {
-            display-name = "LAY";
+            display-name = "Layout";
             bindings = <
                 &kp ESC           &none           &none           &none           &tog 7          &tog 3          &none           &none           &none           &none           &none           &kp DEL
                 &none             &kp LGUI        &kp LALT        &kp LCTRL       &kp LSHFT       &to 8           &none           &kp RSHFT       &kp RCTRL       &kp RALT        &kp RGUI        &none
